@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -37,6 +39,9 @@ class Splash : AppCompatActivity() {
         //abrir login
             openApp()
 
+        val thunder : ImageView? = findViewById(R.id.logoSplash)
+        val myanim: Animation = AnimationUtils.loadAnimation(this, R.anim.fadein, )
+        thunder?.startAnimation(myanim)
     }
     private fun openApp(){
         Handler(Looper.getMainLooper()).postDelayed({
